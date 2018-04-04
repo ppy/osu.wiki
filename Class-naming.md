@@ -1,0 +1,3 @@
+## SomethingControl
+
+A UI element with a defined purpose, which doesn't have a predefined term in standard UX design (ie. a sliderbar, checkbox etc.). Generally allows adjusting one single bindable property. An example would be a `BeatDivisorControl`, which provides a slider control with added navigation buttons and display components, combined together to allow visualisation and mutation of the underlying `BeatDivisor` float.
