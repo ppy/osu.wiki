@@ -2,7 +2,6 @@ To allow for the various different components to harmoniously work together, the
 
 ![](https://puu.sh/CVmyw/e288546e5c.png)
 
-
 `Player`:
 
 - Adds offsets
