@@ -1,5 +1,3 @@
-_This is a stub page and will be expanded on_
-
 For this project we are in a relatively unique situation where we have a live product but we are also aiming to "ship" feature-complete at a future date to allow migration away from `osu-stable` (the old osu! client). For this reason, for the time being we have a primary focus on completing remaining tasks required to "go live".
 
 ## Labels
