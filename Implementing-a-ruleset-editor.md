@@ -15,8 +15,8 @@ Create a new `HitObjectComposer` class in your ruleset project:
 ```csharp
 public class TaikoHitObjectComposer : HitObjectComposer<TaikoHitObject>
 {
-    public TaikoHitObjectComposer()
-        : base(new TaikoRuleset())
+    public TaikoHitObjectComposer(TaikoRuleset ruleset)
+        : base(ruleset)
     {
     }
 
