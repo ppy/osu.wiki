@@ -178,11 +178,12 @@ public class ScorePaddingObject : HitObject
 
 public class MyDrawableHitObject : DrawableHitObject<MyHitObject>
 {
-    private readonly List<DrawableScorePaddingObject> paddingObjects = new List<DrawableScorePaddingObject>();
+    private readonly Container<DrawableScorePaddingObject> paddingObjects;
 
     public MyDrawableHitObject(MyHitObject hitObject)
         : base(hitObject)
     {
+        AddInternal(paddingObjects = new Container<DrawableScorePaddingObject>());
     }
 
     protected override void ClearNestedHitObjects()
