@@ -165,10 +165,15 @@ public class MyHitObject : HitObject
 
         // When applying a result, the same result will also be applied to the padding object (see below).
         // This results in a 2x weighting for the "MyHitObject" type.
-        AddNested(new ScorePaddingObject());
+        AddNested(new ScorePaddingObject
+        {
+            // Remember to set a correct start time for nested hitobjects, otherwise their judgements won't be reset correctly!
+            // Judgements are only reset once time is rewound past the hitobject's start time.
+            StartTime = StartTime
+        });
 
         // For a 3x weighting, add another one!
-        // AddNested(new ScorePaddingObject());
+        // AddNested(new ScorePaddingObject { StartTime = StartTime });
     }
 }
 
