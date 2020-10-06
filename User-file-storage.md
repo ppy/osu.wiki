@@ -1,0 +1,19 @@
+A lot of the teething issues we ran into with osu-stable revolved around the user data folders being directly accessible to users as standard files. To avoid this, we are employing a more stringent method of file storage. As such, there is no equivalent of the beatmap/skins folders in the current system. All files that are imported to lazer are stored under filenames that reflect their SHA-256 hashes, in the `~/.local/share/osu/files` (or OS equivalent) folder. Mappings to these files are held inside a client database.
+
+For example, a file with the SHA-256 hash of
+
+```
+1a47929b6056d34d25a95eeb2012395ceed66af6f40cc37c898a08482d6325d2
+```
+
+shall be stored under
+
+```
+./files/1/1a/1a47929b6056d34d25a95eeb2012395ceed66af6f40cc37c898a08482d6325d2
+```
+
+This allows for saving storage space by preventing duplicates of the same file from being persisted to disk, and prevents users (or other applications) from easily tampering with files that should not be tampered with. All inconveniences compared to stable that arise from this choice have been either addressed by allowing exports or will be addressed in due time by new features (such as an in-game skin editor that allows for changing skin settings).
+
+For now the procedure to modify skins or beatmaps is to export the item, update it, and then reimport it again with your desired changes.
+
+Also, to put a bigger point on this: do *not* make manual changes to the structure unless you very well know what you're doing.
