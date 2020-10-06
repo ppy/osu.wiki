@@ -50,7 +50,7 @@ The `HitResult` class determines which portion(s) of the total score a judgement
 
 ### Health
 
-The amount of health increase or decrease is defined relative to a "Perfect" hit result. By default, a "Perfect" hit result increases HP by 5%.
+The amount of health increase or decrease is defined relative to a "Great" hit result. By default, a "Great" hit result increases HP by 5%.
 
 | Type          | Relative addition |
 | ------------- | :---------------: |
