@@ -36,7 +36,7 @@ The `HitResult` class determines which portion(s) of the total score a judgement
 | Ok            | 100     | ✅                 | ✅              | ❌              | HitCircle, Hit, Note, TailNote                     | Miss          |
 | Good          | 200     | ✅                 | ✅              | ❌              | Note, TailNote                                     | Miss          |
 | Great         | 300     | ✅                 | ✅              | ❌              | HitCircle, Hit, Fruit, Note, TailNote              | Miss          |
-| Perfect       | 350     | ✅                 | ✅              | ❌              | Note, TailNote                                     | Miss          |
+| Perfect       | 315     | ✅                 | ✅              | ❌              | Note, TailNote                                     | Miss          |
 | SmallTickMiss | 0       | ✅                 | ❌              | ❌              | SliderTail, SpinnerTick, DrumRollTick, TinyDroplet | -             |
 | SmallTickHit  | 10      | ✅                 | ❌              | ❌              | SliderTail, SpinnerTick, DrumRollTick, TinyDroplet | SmallTickMiss |
 | LargeTickMiss | 0       | ✅                 | ✅              | ❌              | SliderTick, Droplet                                | -             |
