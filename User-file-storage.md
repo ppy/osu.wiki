@@ -17,3 +17,15 @@ This allows for saving storage space by preventing duplicates of the same file f
 For now the procedure to modify skins or beatmaps is to export the item, update it, and then reimport it again with your desired changes.
 
 Also, to put a bigger point on this: do *not* make manual changes to the structure unless you very well know what you're doing.
+
+## FAQ
+
+### I want to access files like stable! Isn't this just making it harder to do things?
+
+We will be introducing management interfaces in the game that will actually make things easier in the long run. These should come online in 2021.
+
+### Is this some sort of copy protection?
+
+No. As explained above, the move to a databased system will fix teething issues that osu-stable has (which were caused by users, apps and virus scanners having free reign over the file structure).
+
+Please trust that this change will make the game experience better for everyone. No more F5 to refresh at song select, or anywhere else.
