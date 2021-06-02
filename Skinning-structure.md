@@ -8,6 +8,8 @@ The legacy transformer classes exist to change the behaviour of skin lookups bas
 
 Note that this exclusively exists to allow for per-ruleset logic. Anything which is not specific to a ruleset should instead exist in `LegacySkin` itself.
 
+Importantly, `LegacySkinTransformers` always receive - and perform all lookups on - an `ISkinSource`, which means the lookups will traverse the full skin lookup stack (Beatmap -> User -> SkinManager).
+
 ### `SkinProvidingContainer`
 
 These containers take in a skin to use as a primary choice, but also fallback to parent `ISkinSource`s using dependency injection. They are used to allow the general flow where skin elements can be provided by (in order of precedence):
@@ -34,8 +36,8 @@ So it probably doesn't need to check in the first place. Oops.
 
 Lookup for skinning a `LegacyMainCirclePiece`:
 
-- Does the `BeatmapLegacySkin` provide a `hitcircle` texture?
-> If so, the `LegacyMainCirclePiece` should get all resources from the `BeatmapLegacySkin`, falling back to the `DefaultLegacySkin` for any missing resources.
+- Does the `LegacyBeatmapSkin` provide a `hitcircle` texture?
+> If so, the `LegacyMainCirclePiece` should get all resources from the `LegacyBeatmapSkin`, falling back to the `DefaultLegacySkin` for any missing resources. This should be done by using `FindProvider(s=>s.GetTexture("hitcircle"))`, and passing the return value on to `LegacyMainCirclePiece` for subsequent lookups.
 
 - Does the user have a `LegacySkin` selected?
-> If so, the `LegacyMainCirclePiece` should get all resources from the `LegacySkin`, falling back to the `DefaultLegacySkin` for any missing resources.
+> If so, the `LegacyMainCirclePiece` should get all resources from the `LegacySkin`, falling back to the `DefaultLegacySkin` for any missing resources (in a similar way to above).
