@@ -24,7 +24,7 @@ A special `SkinProvidingContainer` which handles the user toggleability of beatm
 
 ### `LegacySkin`
 
-This is a skin implementation which handles `osu-stable` skins (generally packaged as `.osk` files). Logic within this class should be limited to parsing legacy config and deciding whether or not to provide a legacy implementation for a lookup.
+This is a skin implementation which handles `osu-stable` skins (generally packaged as `.osk` files). Logic within this class should be limited to parsing legacy config and returning elements if available locally.
 
 ## Handling legacy fallback lookups
 
