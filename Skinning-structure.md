@@ -10,13 +10,13 @@ Importantly, `LegacySkinTransformers` always receive - and perform all lookups o
 
 ### `SkinProvidingContainer`
 
-These containers take in a skin to use as a primary choice, but also fallback to parent `ISkinSource`s using dependency injection. They are used to allow the general flow where skin elements can be provided by (in order of precedence):
+These containers take in a skin to use as a primary source, but also provide a fallback to a parent `ISkinSource` via dependency injection. They are themselves re-exposed via DI so gameplay / HUD elements use them as their primary `ISkinSource`.
+
+Generally, this will create the ability to perform lookups over multiple skin providers in this order:
 
 - The beatmap (user toggleable)
 - The user's skin
 - A default implementation (classic or otherwise)
-
-These containers are re-exposes via DI so gameplay / HUD elements sees them as their `ISkinSource`, after which they will handle any parent lookups.
 
 #### `BeatmapSkinProvidingContainer`
 
