@@ -6,8 +6,6 @@ This page attempts to detail the various intricacies of the skinning system inte
 
 The legacy transformer classes exist to change the behaviour of skin lookups based on legacy skin configuration or special cases. This is for cases where we don't want to include the legacy logic within the drawable gameplay implementations themselves.
 
-Note that this exclusively exists to allow for per-ruleset logic. Anything which is not specific to a ruleset should instead exist in `LegacySkin` itself.
-
 Importantly, `LegacySkinTransformers` always receive - and perform all lookups on - an `ISkinSource`, which means the lookups will traverse the full skin lookup stack (Beatmap -> User -> SkinManager).
 
 ### `SkinProvidingContainer`
