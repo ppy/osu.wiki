@@ -20,11 +20,3 @@ We also have special labels for other use cases
 ## Projects
 
 Projects track large areas of the game which are required for live. These can be considered "epic" issues. We don't directly use the "kanban" views and generally these are used for tracking purposes at a high level.
-
-## Milestones
-
-Milestones track core team tasks in a chronological fashion. We respect a few rules when dealing with milestones:
-
-- Add new tasks that should be completed ASAP only to milestones *after* the current month
-- Don't move tasks forward from past milestones
-- Exception: If the current month is completed early, tasks may be moved forward from future milestones
