@@ -1,0 +1,16 @@
+Each hit object type from the beatmap has a pooled/non-pooled drawable representation for it, based on the abstract class `DrawableHitObject`.
+
+## Display management
+
+The display of `DrawableHitObject` is managed by [`Drawable` lifetime logic](https://github.com/ppy/osu-framework/blob/b826d0b267d5c2ff740b02f50675fb8fd30ebe7b/osu.Framework/Graphics/Drawable.cs#L1364-L1460) and transforms. 
+
+Each `DrawableHitObject` is assigned a `LifetimeStart`/`LifetimeEnd` where they become "alive" on the scene, and a central state update method is called to set up the transforms for the object, based on the current "armed" state.
+
+During the transforms setup process, previous transforms to the object or its content would be removed and multiple transform update methods will get called, each at a different `TransformStartTime` (see [`BeginAbsoluteSequence`](https://github.com/ppy/osu-framework/blob/b826d0b267d5c2ff740b02f50675fb8fd30ebe7b/osu.Framework/Graphics/Transforms/Transformable.cs#L283-L308)).
+
+The transform update methods are as follows:
+ - `UpdateInitialTransforms`, invoked at the time `HitObject.StartTime - InitialLifetimeOffset`, which is considered the time at which the object may begin displaying its content at (example case being [fading the hitcircle in](https://github.com/ppy/osu/blob/68e28f4903937d9c2ddd821b1147df9ac9af192f/osu.Game.Rulesets.Osu/Objects/Drawables/DrawableHitCircle.cs#L163-L172)).
+ - `UpdateStartTimeStateTransforms`, invoked at the time [`StateUpdateTime`](https://github.com/ppy/osu/blob/117e94bc94c2094d403cb0518f6fb5ecb2758b64/osu.Game/Rulesets/Objects/Drawables/DrawableHitObject.cs#L600-L604), which delegates to the start time of the hitobject. (example case being [hiding the hitcircle approach circle](https://github.com/ppy/osu/blob/68e28f4903937d9c2ddd821b1147df9ac9af192f/osu.Game.Rulesets.Osu/Objects/Drawables/DrawableHitCircle.cs#L174-L180))
+ - `UpdateHitStateTransforms`, invoked at the time [`HitStateUpdateTime`](https://github.com/ppy/osu/blob/117e94bc94c2094d403cb0518f6fb5ecb2758b64/osu.Game/Rulesets/Objects/Drawables/DrawableHitObject.cs#L606-L610), which is the time at which the object was judged at. (example case being [fading out the spinner](https://github.com/ppy/osu/blob/c04b09520da8115080bec4dfc4310e9f549493e3/osu.Game.Rulesets.Osu/Objects/Drawables/DrawableSpinner.cs#L169-L184))
+
+There's also the `ApplyCustomUpdateState` event which is invoked after the transform update methods have been called and the `LifetimeEnd` calculation has taken place. It's defined for mods that adjust the visibility of the objects, and also for `Drawable` components inside the object hierarchy to be able to properly transform their content using the `DrawableHitObject` transforms system. (example cases being [hitcircle main piece](https://github.com/ppy/osu/blob/610cdaea98bb1fb9720035cfdbdaa113c542bed8/osu.Game.Rulesets.Osu/Skinning/Default/MainCirclePiece.cs#L75-L108) and [spinner body](https://github.com/ppy/osu/blob/999bf27eae3540067220c61ac64c6c6c7001ab9d/osu.Game.Rulesets.Osu/Skinning/Legacy/LegacyNewStyleSpinner.cs#L94-L131))
