@@ -1,3 +1,5 @@
+**This is a working document and some portions represent future changes that are still in review state**
+
 Realm is intended to keep threading and consistency management simple for the developer. This constrains how we can make use of realm, likely for the best. As such, there are a few best practices (or workarounds) required to get the flexibility we require from database bound entities:
 
 ## Consuming data
