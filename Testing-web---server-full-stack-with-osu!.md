@@ -10,12 +10,13 @@ This will allow testing all operations including multiplayer, spectating, accoun
 
 - osu! in a compiling state (https://github.com/ppy/osu#developing-osu)
 - `osu-web` setup using docker (https://github.com/ppy/osu-web/blob/master/SETUP.md#2-using-docker)
+  - using an old `osu-web` clone may result in running under dirty/outdated files (such as a dirty `.env`), it is recommended to use a fresh clone if you're not experienced with web setups.
 - osu-server-spectator in a compiling state (https://github.com/ppy/osu-server-spectator)
 - All three projects should be in the same parent directory (as `osu` / `osu-web` / `osu-server-spectator`)
 
 ## Initial setup
 
-Make sure you have [setup a client key](https://github.com/ppy/osu-web/blob/master/SETUP.md#use-the-api-from-osu). You can use it to populate `DevelopmentEndpointConfiguration.cs` in your osu! checkout:
+Make sure you have [setup a client key](https://github.com/ppy/osu-web/blob/master/SETUP.md#use-the-api-from-osu). You can use it to populate `DevelopmentEndpointConfiguration.cs` in your osu! checkout (along with the endpoint URLs):
 
 ```csharp
 public DevelopmentEndpointConfiguration()
@@ -23,6 +24,7 @@ public DevelopmentEndpointConfiguration()
     WebsiteRootUrl = APIEndpointUrl = @"http://localhost:8080";
     APIClientSecret = @"<generated client secret>";
     APIClientID = "<generate client ID number>";
+    // note: the osu-server-spectator does not run on the same port as the local osu!web server (8080), it runs on 80 instead.
     SpectatorEndpointUrl = $"http://localhost/spectator";
     MultiplayerEndpointUrl = $"http://localhost/multiplayer";
 }
@@ -39,7 +41,7 @@ options.TokenValidationParameters = new TokenValidationParameters
     ValidIssuer = "https://osu.ppy.sh/" // doesn't need to be updated for now as it is not validated.
 };
 ```
-Copy the oauth public key across to the spectator project:
+Copy the set up osu!web oauth public key across to the spectator project:
 
 ```sh
 cp osu-web/storage/oauth-public.key osu-server-spectator/osu.Server.Spectator/oauth-public.key
@@ -112,3 +114,4 @@ dotnet run -c Release
 ```
 
 - start osu! (via IDE or otherwise)
+  - you can use the `--debug-client-id={number}` argument with different IDs for running as many osu! instances for testing as desired.
