@@ -1,15 +1,9 @@
 This section documents various proprietary file formats used by the legacy client (`osu-stable`). This is purely for reference purposes.
 
-# osu!.db (legacy)
-
-**osu!.db** is the binary file used by osu! to store various information, including a cache of beatmap properties, present users, cached replay data, and user beatmap collections.
-
-They can be usually found in the osu! installation directory:
+These files are found in the `osu-stable` installation directory:
 
 - Windows: `%localappdata%\osu!`
 - Mac OSX: `/Applications/osu!.app/Contents/Resources/drive_c/Program Files/osu!/`
-
-Currently the only ones are osu!.db, scores.db, collection.db, and presence.db.
 
 ## Data Types
 
