@@ -1,0 +1,1 @@
+This section documents various proprietary file formats, including legacy ones.
