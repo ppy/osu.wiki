@@ -25,9 +25,7 @@ realm.Run(r =>
 var text = realm.Run(r => r.Find<RealmKeyBinding>(lookup).First().Text);
 ```
 
-Note that this is only valid in cases realm objects are not stored or passed by reference.
-
-If you need to store or pass realm managed objects, use a `Register` method and/or `Live<T>` (see below).
+Usage of `realm.Run` is intended to be very localised. If you need to store or pass realm managed objects, use a `Register` method and/or `Live<T>` (see below).
 
 ## Modifying data
 
