@@ -2,7 +2,7 @@ Occasionally we will make changes which require custom rulesets to make amendmen
 
 This page serves to give a list of all breaking/major changes.
 
-# vNext
+# [2022.205.0](https://github.com/ppy/osu/releases/tag/2022.205.0)
 
 ## `FramedReplayInputHandler.CollectPendingInputs` renamed to `FramedReplayHandler.CollectReplayInputs`
 
