@@ -28,7 +28,7 @@ The `PerformanceCalculator` signature has changed a bit in order for performance
 
 ## `ScoreProcessor` now requires a `Ruleset` construction parameter
 
-Migration is simple: define a constructor on custom `ScoreProcessor` implementations, and pass `this` in `Ruleset.CreateScoreProcessor()` overrides.
+Migration is simple: define a constructor on custom `ScoreProcessor` implementations and passes an instance of your `Ruleset` to the base constructor.
 # [2022.205.0](https://github.com/ppy/osu/releases/tag/2022.205.0)
 
 ## `FramedReplayInputHandler.CollectPendingInputs` renamed to `FramedReplayHandler.CollectReplayInputs`
