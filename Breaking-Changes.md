@@ -26,6 +26,9 @@ The `PerformanceCalculator` signature has changed a bit in order for performance
 + public virtual PerformanceCalculator CreatePerformanceCalculator();
 ```
 
+## `ScoreProcessor` now requires a `Ruleset` construction parameter
+
+Migration is simple: define a constructor on custom `ScoreProcessor` implementations, and pass `this` in `Ruleset.CreateScoreProcessor()` overrides.
 # [2022.205.0](https://github.com/ppy/osu/releases/tag/2022.205.0)
 
 ## `FramedReplayInputHandler.CollectPendingInputs` renamed to `FramedReplayHandler.CollectReplayInputs`
