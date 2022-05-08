@@ -80,6 +80,7 @@ The editor grid looked really blurry and uneven due to it being rendered in scal
 ### New "mod select" overlay (ppy/osu#18111)
 
 Months in the making, meet the new mod select overlay! Aimed to better support the growing number of mods available in osu!, this initial implementation is only the beginning of what is to come. More features like search will come online in the near future.
+
 We are aware of a few rough edges and will work to fix these over the coming releases, but feel free to provide feedback on how you find the new interface to use!
 
 ### Add key binding for moving between groups in song select (ppy/osu#18082)
