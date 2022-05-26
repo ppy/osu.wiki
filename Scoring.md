@@ -56,8 +56,8 @@ The amount of health increase or decrease is defined relative to a "Great" hit r
 | ------------- | :---------------: |
 | IgnoreMiss    | 0%                |
 | IgnoreHit     | 0%                |
-| Miss          | -100%             |
-| Meh           | -5%               |
+| Miss          | -200%             |
+| Meh           | 5%                |
 | Ok            | 50%               |
 | Good          | 75%               |
 | Great         | 100%              |
