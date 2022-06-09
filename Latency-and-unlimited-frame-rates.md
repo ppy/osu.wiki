@@ -86,3 +86,7 @@ Note that in practice, we do not want this, and from this version in normal game
 To keep things simple, we are looking for 100% results. If you get a wrong answer at the current level (and it wasn't a mis-click), the next step is to drop down a level and confirm that you can 100% see the difference at that level.
 
 You can then set your frame limiter one level above your result to ensure you will never feel the difference.
+
+### Why can't I play actual gameplay in the latency certifier?
+
+The display modes are intended to mimic the gameplay features that would be of important without adding the full overhead of gameplay. This allows the game to run at >1,000fps on most machines.
