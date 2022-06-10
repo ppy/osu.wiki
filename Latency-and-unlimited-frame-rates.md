@@ -59,7 +59,7 @@ We also hope to make use of various new API available via NVIDIA/DirectX/Vulkan 
 
 ## FAQ
 
-### Does this affect osu!(stable)? Will changes be back-ported?
+### Does the unlimited fps change affect osu!(stable)? Will changes be back-ported?
 
 No
 
@@ -92,3 +92,5 @@ You can then set your frame limiter one level above your result to ensure you wi
 ### Why can't I play actual gameplay in the latency certifier?
 
 The display modes are intended to mimic the gameplay features that would be of important without adding the full overhead of gameplay. This allows the game to run at >1,000fps on most machines.
+
+We won't be adding audio, skin support, or anything like that. We may add more fine tuning adjustments based on request.
