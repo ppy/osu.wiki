@@ -98,3 +98,7 @@ You can then set your frame limiter one level above your result to ensure you wi
 The display modes are intended to mimic the gameplay features that would be of importance without adding the full overhead of gameplay. This allows the game to run at >1,000fps on most machines.
 
 We won't be adding audio, skin support, or anything like that. We may add more fine tuning adjustments based on request.
+
+### I have another issue or question
+
+Feel free to reach out by making a [discussion](https://github.com/ppy/osu/discussions) or sending an [email](pe@ppy.sh)!
