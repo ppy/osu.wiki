@@ -6,7 +6,13 @@
 
 ## BeatmapSetInfo
 
+## BeatmapMetadata
+
 ## WorkingBeatmap
+
+# Difficulty
+
+TBD
 
 # Gameplay
 
