@@ -6,7 +6,7 @@
 
 ### BeatmapSetInfo
 
-### WorkingBetamap
+### WorkingBeatmap
 
 ## Gameplay
 
