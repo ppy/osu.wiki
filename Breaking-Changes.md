@@ -4,6 +4,39 @@ This page serves to give a list of all breaking/major changes.
 
 # vNext
 
+## Localisation support added for `string` return type methods
+
+`Mod.Description` type has been changed
+```diff
+    // ...
+-   public override string Description => "...";
++   public override LocalisableString Description => "...";
+    // ...
+```
+`ResumeOverlay.Message` type has been changed
+```diff
+    // ...
+-   protected override string Message => "...";
++   protected override LocalisableString Message => "...";
+    // ...
+```
+`Ruleset.GetDisplayNameForHitResult(HitResult)` type has been changed
+```diff
+    // ...
+-   public override string GetDisplayNameForHitResult(HitResult result)
++   public override LocalisableString GetDisplayNameForHitResult(HitResult result)
+    // ...
+```
+`Ruleset.GetVariantName(int variant)` type has been changed
+```diff
+    // ...
+-   public override string GetVariantName(int variant)
++   public override LocalisableString GetVariantName(int variant)
+    // ...
+```
+
+# [2022.319.0](https://github.com/ppy/osu/releases/tag/2022.319.0)
+
 ## `PerformanceCalculator` method signatures have changed
 
 The `PerformanceCalculator` signature has changed a bit in order for performance calculators to be constructed less during critical code paths. Refer to the following diff for required changes:
@@ -29,6 +62,7 @@ The `PerformanceCalculator` signature has changed a bit in order for performance
 ## `ScoreProcessor` now requires a `Ruleset` construction parameter
 
 Migration is simple: define a constructor on custom `ScoreProcessor` implementations and pass an instance of your `Ruleset` to the base constructor.
+
 # [2022.205.0](https://github.com/ppy/osu/releases/tag/2022.205.0)
 
 ## `FramedReplayInputHandler.CollectPendingInputs` renamed to `FramedReplayHandler.CollectReplayInputs`
