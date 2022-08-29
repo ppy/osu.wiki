@@ -43,6 +43,7 @@ The `HitResult` class determines which portion(s) of the total score a judgement
 | LargeTickHit  | 30      | ✅                 | ✅              | ❌              | SliderTick, Droplet                                | LargeTickMiss |
 | SmallBonus    | 10      | ❌                 | ❌              | ✅              | StrongHit                                          | IgnoreMiss    |
 | LargeBonus    | 50      | ❌                 | ❌              | ✅              | SpinnerBonus, Banana                               | IgnoreMiss    |
+| LegacyComboIncrease    | 0      | ❌                 | ✅              | ❌              | Not usable (legacy only)                               | -    |
 
 ¹ Contribution to the combo portion also implies the combo is increased for a hit, or reset on a miss.  
 ² The minimum result is provided for reference to be used in later sections that describe hit result application.  
