@@ -1,0 +1,25 @@
+This page intends to outline all the (known) differences in gameplay between osu!(stable) and osu!(lazer). Importantly, note that this is comparing gameplay *without* the "classic" mod applied. Some of the differences can be reverted using that mod, and in such cases it will be mentioned.
+
+## Slider head circles now require accuracy when hitting
+
+Until lazer, sliders have only required the accuracy of a "50" / "Meh" hit to reward a perfect score. This was done for historic reasons, but feels bad for a rhythm game. Going forward, sliders will require hit accuracy for their initial click.
+
+| Breaks backwards compatibility | Yes |
+|--------------------------------|-----|
+| Classic mod revert support     | Yes |
+| Intentionally changed          | Yes |
+| Needs further consideration    | No  |
+
+## Slider head circle follows track snaking when not hit
+
+When a slider reaches its start time, the "head" circle will begin to move along the slider track, moving the actual hit target with it. This compares to stable, where the hit target remains at the original location.
+
+This kind of makes sense when you look at it, but adds complexity to computing gameplay (and potentially adds frame or sub-frame replay error at a new location).
+
+The rationale behind this change is simple: without it, having "Snaking out sliders" enabled becomes very awkward to visualise when a player hits late. Do you leave the original circle in place and delay the outward snaking? How does it catch up to the actual location of the slider ball if so? And on the contrary, if you don't delay the snaking, do you leave the head circle detached from the slider (please no)?
+
+| Breaks backwards compatibility | Yes |
+|--------------------------------|-----|
+| Classic mod revert support     | Yes |
+| Intentionally changed          | Yes |
+| Needs further consideration    | Yes |
