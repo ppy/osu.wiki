@@ -23,3 +23,29 @@ The rationale behind this change is simple: without it, having "Snaking out slid
 | Classic mod revert support     | Yes |
 | Intentionally changed          | Yes |
 | Needs further consideration    | Yes |
+
+## Audio rate adjustments affect hit windows in osu!mania
+
+In stable, osu!mania reverts changes to hit windows resulting from applications of DT/HT.
+
+| Breaks backwards compatibility | Yes |
+|--------------------------------|-----|
+| Classic mod revert support     | No  |
+| Intentionally changed          | No  |
+| Needs further consideration    | Yes |
+
+## Hit window edge calculations don't match stable
+
+Stable uses a mix of comparators for hitwindows, whereas lazer uses one.
+
+| ruleset | hitobject | comparator (stable) | comparator (lazer) |
+| ------- | --------- | ------------------- | ------------------ |
+| osu     | circle/slider | <               | <=                 |
+| taiko   | circle        | <               | <=                 |
+| mania   | notes         | <=              | <=                 |
+
+| Breaks backwards compatibility | Yes |
+|--------------------------------|-----|
+| Classic mod revert support     | No  |
+| Intentionally changed          | Yes |
+| Needs further consideration    | Yes |
