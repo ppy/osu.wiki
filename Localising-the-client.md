@@ -1,6 +1,6 @@
 # Overview
 
-In the osu! client, two types of localisable strings can be distinguished. While some strings are unique and specific to the game client, others are shared with [osu-web](https://github.com/ppy/osu-web/), also known as the osu! website - particularly when it comes to online overlays, which are supposed to mirror the website content.
+In the osu! client, two types of localisable strings can be distinguished. Some strings are unique and specific to the game client. Others are shared with [`osu-web`](https://github.com/ppy/osu-web/), also known as the osu! website - particularly whenever online overlays are concerned, which are supposed to mirror the website content.
 
 Due to this, the flow of propagating new translations is fairly complex, and the correct place to apply a change varies depending on where the string comes from and what language needs to be changed.
 
