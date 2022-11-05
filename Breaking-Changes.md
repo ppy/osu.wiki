@@ -4,6 +4,8 @@ This page serves to give a list of all breaking/major changes.
 
 # vNext
 
+# [2022.901.0](https://github.com/ppy/osu/releases/tag/2022.901.0)
+
 ## Localisation support added for `string` return type methods
 
 `Mod.Description` type has been changed
