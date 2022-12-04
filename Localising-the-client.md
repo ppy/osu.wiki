@@ -23,7 +23,7 @@ client_string_resx_en -- .resx files imported into Crowdin --> crowdin_en[New lo
 crowdin_en --> crowdin_all[Non-English string localisations<br>contributed on Crowdin by users]
 crowdin_all -- client strings: .resx files exported from Crowdin<br><br>web strings: .php files exported from Crowdin<br>and converted via ppy/osu-localisation-analyser to .resx<br>see: LocalisationAnalyser.Tools from-php --> resources_resx_all[All string localisations imported into<br>ppy/osu-resources]
 resources_resx_all --> client_consumes[All string localisations consumed by ppy/osu]
-web_english[New string resource added to<br>ppy/osu-web/resources/lang/en] -- .php files imported into crowdin --> crowdin_en
+web_english[New English string resource added to<br>ppy/osu-web/resources/lang/en] -- .php files imported into crowdin --> crowdin_en
 ```
 
 The pieces involved in this process are:
