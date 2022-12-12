@@ -97,6 +97,12 @@ index f650e5c93b..56949dfeac 100644
              AddParameter("user[username]", Username);
 ```
 
+Additionally, in order to test score submission on debug builds, you may want to set the following environment variable in `osu-web/.env`:
+
+```
+CLIENT_CHECK_VERSION=false
+```
+
 ## Running
 
 - start `osu-web`
