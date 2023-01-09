@@ -49,3 +49,14 @@ Stable uses a mix of comparators for hitwindows, whereas lazer uses one.
 | Classic mod revert support     | No  |
 | Intentionally changed          | Yes |
 | Needs further consideration    | Yes |
+
+## osu!taiko gamefield aspect ratio is limited
+
+Stable stretches the taiko playfield based on window size, making the apparent "AR" or approach speed of gameplay change in line with window size. Originally we limited this completely as it can adjust playability but switched to only limiting the maximum aspect ratio due to community pushing for having it "as it was on stable" (dicussion: https://github.com/ppy/osu/discussions/13047 / PR: https://github.com/ppy/osu/pull/21883).
+
+
+| Breaks backwards compatibility | No  |
+|--------------------------------|-----|
+| Classic mod revert support     | Yes |
+| Intentionally changed          | Yes |
+| Needs further consideration    | Maybe |
