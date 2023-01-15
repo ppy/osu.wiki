@@ -37,11 +37,20 @@ In that case, use `x.IsNotNull()` from `osu.Framework.Extensions.ObjectExtension
          }
 ```
 
-`Resolved` automatically sets `CanBeNull = true` for a nullable reference type.
+For nullable/optional dependencies, `Resolved` automatically sets `CanBeNull = true` for a nullable reference type.
 
 ```diff
 -        [Resolved(CanBeNull = true)]
 -        private EditorBeatmap editorBeatmap { get; set; }
 +        [Resolved]
 +        private EditorBeatmap? editorBeatmap { get; set; }
+```
+
+The same applies to BDL methods:
+
+```diff
+-        [BackgroundDependencyLoader(true)]
+-        private void load([CanBeNull] OverlayColourProvider colourProvider, OsuColour osuColour)
++        [BackgroundDependencyLoader]
++        private void load(OverlayColourProvider? colourProvider, OsuColour osuColour)
 ```
