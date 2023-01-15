@@ -12,14 +12,14 @@ We use NRT for a such field, and initialize it by `null!` (null-forgiving operat
 ```diff
 -#nullable disable
 
-     public partial class MyClass : Drawable
-     {
-          [Resolved]
--         private ISkinSource skin { get; set; }
-+         private ISkinSource skin { get; set; } = null!;
+ public partial class MyClass : Drawable
+ {
+      [Resolved]
+-     private ISkinSource skin { get; set; }
++     private ISkinSource skin { get; set; } = null!;
 
-          // ...
-     }
+      // ...
+ }
 ```
 
 However, that pattern introduces nullability false-positives. For example, in a `Dispose()` method, a `Resolved` field may be `null` because the `Drawable` can be disposed after failing to load.
