@@ -40,5 +40,3 @@ Understanding this process should explain some idiosyncrasies that you may encou
 
 * **Q: Why can't I find a string anywhere in the client source?**
     * A: If the string isn't English, or is shared with web, then it will not appear in game source. Search crowdin or `osu-resources` instead.
-* **Q: I edited one of the `.cs` files with English strings in `ppy/osu/osu.Game/Localisation` and nothing happened. What gives?**
-    * A: Strings already present in `osu-resources` trump the ones in `osu`. The strings provided to `LocalisableString` instances are only fallback values. For the change to take place, a maintainer will need to update the translations in `osu-resources` after it is changed in `osu`.
