@@ -24,6 +24,8 @@ The rationale behind this change is simple: without it, having "Snaking out slid
 | Intentionally changed          | Yes |
 | Needs further consideration    | Yes |
 
+Discussion: https://github.com/ppy/osu/discussions/23320#discussioncomment-5741540
+
 ## Audio rate adjustments affect hit windows in osu!mania
 
 In stable, osu!mania reverts changes to hit windows resulting from applications of DT/HT.
