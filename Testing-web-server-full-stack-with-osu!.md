@@ -1,0 +1,165 @@
+This is a guide to help ease the setup of a full development environment with
+
+- osu!
+- `osu-web`
+- `osu-server-spectator`
+
+This will allow testing all operations including multiplayer, spectating, account creation etc.
+
+## Prerequisites
+
+- osu! in a compiling state (https://github.com/ppy/osu#developing-osu)
+- `osu-web` setup using docker (https://github.com/ppy/osu-web/blob/master/SETUP.md#2-using-docker)
+  - using an old `osu-web` clone may result in running under dirty/outdated files (such as a dirty `.env`), it is recommended to use a fresh clone if you're not experienced with web setups.
+- `osu-server-spectator` in a compiling state (https://github.com/ppy/osu-server-spectator)
+- All three projects should be in the same parent directory (as `osu` / `osu-web` / `osu-server-spectator`)
+
+## Initial setup
+
+Make sure you have [setup a client key](https://github.com/ppy/osu-web/blob/master/SETUP.md#use-the-api-from-osu). You can use it to populate `DevelopmentEndpointConfiguration.cs` in your osu! checkout (along with the endpoint URLs):
+
+```diff
+diff --git a/osu.Game/Online/DevelopmentEndpointConfiguration.cs b/osu.Game/Online/DevelopmentEndpointConfiguration.cs
+index 3171d15fc2..32f34c402f 100644
+--- a/osu.Game/Online/DevelopmentEndpointConfiguration.cs
++++ b/osu.Game/Online/DevelopmentEndpointConfiguration.cs
+@@ -9,12 +9,12 @@ public class DevelopmentEndpointConfiguration : EndpointConfiguration
+     {
+         public DevelopmentEndpointConfiguration()
+         {
+-            WebsiteRootUrl = APIEndpointUrl = @"https://dev.ppy.sh";
+-            APIClientSecret = @"3LP2mhUrV89xxzD1YKNndXHEhWWCRLPNKioZ9ymT";
+-            APIClientID = "5";
+-            SpectatorEndpointUrl = $"{APIEndpointUrl}/spectator";
+-            MultiplayerEndpointUrl = $"{APIEndpointUrl}/multiplayer";
+-            MetadataEndpointUrl = $"{APIEndpointUrl}/metadata";
++            WebsiteRootUrl = APIEndpointUrl = @"http://localhost:8080";
++            APIClientSecret = @"<generated client secret>";
++            APIClientID = "<generated client ID number>";
++            string spectatorServerRootUrl = @"http://localhost:80";
++            SpectatorEndpointUrl = $"{spectatorServerRootUrl}/spectator";
++            MultiplayerEndpointUrl = $"{spectatorServerRootUrl}/multiplayer";
++            MetadataEndpointUrl = $"{spectatorServerRootUrl}/metadata";
+         }
+     }
+ }
+```
+
+In `osu-server-spectator`, update the client ID in `ConfigureJwtBearerOptions`:
+
+```diff
+diff --git a/osu.Server.Spectator/Authentication/ConfigureJwtBearerOptions.cs b/osu.Server.Spectator/Authentication/ConfigureJwtBearerOptions.cs
+index fa8ec12..85cf6c2 100644
+--- a/osu.Server.Spectator/Authentication/ConfigureJwtBearerOptions.cs
++++ b/osu.Server.Spectator/Authentication/ConfigureJwtBearerOptions.cs
+@@ -30,7 +30,7 @@ namespace osu.Server.Spectator.Authentication
+             options.TokenValidationParameters = new TokenValidationParameters
+             {
+                 IssuerSigningKey = new RsaSecurityKey(rsa),
+-                ValidAudience = "5", // should match the client ID assigned to osu! in the osu-web target deploy.
++                ValidAudience = "<generated client ID number>",
+                 // TODO: figure out why this isn't included in the token.
+                 ValidateIssuer = false,
+                 ValidIssuer = "https://osu.ppy.sh/"
+```
+
+Copy the set up osu!web oauth public key across to the spectator project:
+
+```sh
+$ cp osu-web/storage/oauth-public.key osu-server-spectator/osu.Server.Spectator/oauth-public.key
+```
+
+By default, `osu-server-spectator` will bind to local port 80. This may fail on desktop PCs (with a `System.Net.Sockets.SocketException: Permission denied` error), in which case you should change the port to a different one:
+
+```diff
+diff --git a/osu.Server.Spectator/Program.cs b/osu.Server.Spectator/Program.cs
+index d21cdd2..50bcb80 100644
+--- a/osu.Server.Spectator/Program.cs
++++ b/osu.Server.Spectator/Program.cs
+@@ -55,8 +55,8 @@ namespace osu.Server.Spectator
+                            webBuilder.UseStartup<Startup>();
+ #endif
+ 
+-                           webBuilder.UseUrls(urls: new[] { "http://*:80" });
++                           webBuilder.UseUrls(urls: new[] { "http://*:8081" });
+                        });
+         }
+     }
+```
+
+If the above change is made, `spectatorServerRootUrl` in `DevelopmentEndpointConfiguration` in the client must also be updated to match.
+
+To make osu! work without https, you will need to adjust a few files for the time being:
+
+```diff
+diff --git a/osu.Game/Online/API/OsuJsonWebRequest.cs b/osu.Game/Online/API/OsuJsonWebRequest.cs
+index 4a45a8b261..9bb8dd9628 100644
+--- a/osu.Game/Online/API/OsuJsonWebRequest.cs
++++ b/osu.Game/Online/API/OsuJsonWebRequest.cs
+@@ -10,10 +10,12 @@ public class OsuJsonWebRequest<T> : JsonWebRequest<T>
+         public OsuJsonWebRequest(string uri)
+             : base(uri)
+         {
++            AllowInsecureRequests = true;
+         }
+
+         public OsuJsonWebRequest()
+         {
++            AllowInsecureRequests = true;
+         }
+
+         protected override string UserAgent => "osu!";
+diff --git a/osu.Game/Online/API/OsuWebRequest.cs b/osu.Game/Online/API/OsuWebRequest.cs
+index 1d27899473..f062c534ae 100644
+--- a/osu.Game/Online/API/OsuWebRequest.cs
++++ b/osu.Game/Online/API/OsuWebRequest.cs
+@@ -10,6 +10,7 @@ public class OsuWebRequest : WebRequest
+         public OsuWebRequest(string uri)
+             : base(uri)
+         {
++            AllowInsecureRequests = true;
+         }
+
+         public OsuWebRequest()
+diff --git a/osu.Game/Online/API/RegistrationRequest.cs b/osu.Game/Online/API/RegistrationRequest.cs
+index f650e5c93b..56949dfeac 100644
+--- a/osu.Game/Online/API/RegistrationRequest.cs
++++ b/osu.Game/Online/API/RegistrationRequest.cs
+@@ -11,6 +11,11 @@ public class RegistrationRequest : OsuWebRequest
+         internal string Email;
+         internal string Password;
+
++        public RegistrationRequest()
++        {
++            AllowInsecureRequests = true;
++        }
++
+         protected override void PrePerform()
+         {
+             AddParameter("user[username]", Username);
+```
+
+Additionally, in order to test score submission on debug builds, you may want to set the following environment variable in `osu-web/.env`:
+
+```
+CLIENT_CHECK_VERSION=false
+```
+
+## Running
+
+- start `osu-web`
+
+```sh
+$ cd osu-web
+$ ./docker-composer up
+```
+
+- start `osu-server-spectator` **in release configuration** (release config is required to connect to the `osu-web` instance)
+
+```sh
+$ cd osu-server-spectator
+$ dotnet run -c Release
+```
+
+- start osu! **in debug configuration** (via IDE or otherwise)
+  - you can use the `--debug-client-id={number}` argument with different IDs for running as many osu! instances for testing as desired.
