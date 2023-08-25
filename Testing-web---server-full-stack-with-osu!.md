@@ -6,7 +6,7 @@ This is a guide to help ease the setup of a full development environment with
 
 This will allow testing all operations including multiplayer, spectating, account creation etc.
 
-## Prerequisites
+# Prerequisites
 
 - osu! in a compiling state (https://github.com/ppy/osu#developing-osu)
 - `osu-web` setup using docker (https://github.com/ppy/osu-web/blob/master/SETUP.md#2-using-docker)
@@ -14,7 +14,9 @@ This will allow testing all operations including multiplayer, spectating, accoun
 - `osu-server-spectator` in a compiling state (https://github.com/ppy/osu-server-spectator)
 - All three projects should be in the same parent directory (as `osu` / `osu-web` / `osu-server-spectator`)
 
-## Initial setup
+# Initial setup
+
+## Basics
 
 Make sure you have [setup a client key](https://github.com/ppy/osu-web/blob/master/SETUP.md#use-the-api-from-osu). You can use it to populate `DevelopmentEndpointConfiguration.cs` in your osu! checkout (along with the endpoint URLs):
 
@@ -139,13 +141,83 @@ index f650e5c93b..56949dfeac 100644
              AddParameter("user[username]", Username);
 ```
 
-Additionally, in order to test score submission on debug builds, you may want to set the following environment variable in `osu-web/.env`:
+At this point, `osu` will connect to and consume `osu-web` API endpoints, as well connect to the `osu-server-spectator` instance. However, more specialised flows such as score submissions will not work yet.
+
+## Score submission
+
+In order to be able to submit any scores in such a local environment, set the following environment variable in `osu-web/.env`:
 
 ```
 CLIENT_CHECK_VERSION=false
 ```
 
-## Running
+This skips the client compatibility check on the `osu-web` side that would normally happen in production to ensure that the build the score was set on is a known build.
+
+## Replays
+
+`osu-server-spectator` is responsible for storing replays for all scores captured using the client. To enable the replay-capturing flow in a way that works with `osu-web` and the client, the following steps must be performed:
+
+In `osu-web`, enable local replay storage by adding
+```
+SCORE_REPLAYS_STORAGE=local
+```
+to `osu-web/.env`.
+
+In `osu-server-spectator`, apply the following diff:
+
+```diff
+diff --git a/osu.Server.Spectator/Extensions/ServiceCollectionExtensions.cs b/osu.Server.Spectator/Extensions/ServiceCollectionExtensions.cs index 1100f64..403f1f6 100644
+--- a/osu.Server.Spectator/Extensions/ServiceCollectionExtensions.cs +++ b/osu.Server.Spectator/Extensions/ServiceCollectionExtensions.cs @@ -22,7 +22,7 @@ namespace osu.Server.Spectator.Extensions
+                                     .AddSingleton<EntityStore<ServerMultiplayerRoom>>()
+                                     .AddSingleton<GracefulShutdownManager>()
+                                     .AddSingleton<MetadataBroadcaster>()
+-                                    .AddSingleton<IScoreStorage, S3ScoreStorage>()
++                                    .AddSingleton<IScoreStorage, FileScoreStorage>()
+                                     .AddSingleton<ScoreUploader>()
+                                     .AddSingleton<IScoreProcessedSubscriber, ScoreProcessedSubscriber>();
+         }
+diff --git a/osu.Server.Spectator/Properties/launchSettings.json b/osu.Server.Spectator/Properties/launchSettings.json
+index 133a303..bdf3f20 100644
+--- a/osu.Server.Spectator/Properties/launchSettings.json
++++ b/osu.Server.Spectator/Properties/launchSettings.json
+@@ -15,7 +15,9 @@
+       "launchUrl": "spectator",
+       "applicationUrl": "http://localhost:5009",
+       "environmentVariables": {
+-        "ASPNETCORE_ENVIRONMENT": "Development"
++        "ASPNETCORE_ENVIRONMENT": "Development",
++        "SAVE_REPLAYS": "1",
++        "REPLAYS_PATH": "${OSU_WEB_DIRECTORY}/public/uploads-solo-replay"
+       }
+     }
+   }
+```
+
+where `${OSU_WEB_DIRECTORY}` points to the `osu-web` directory root.
+
+In `osu`, apply the following change:
+
+```diff
+diff --git a/osu.Game/Online/API/APIDownloadRequest.cs b/osu.Game/Online/API/APIDownloadRequest.cs
+index c48372278a..ffa4a4c025 100644
+--- a/osu.Game/Online/API/APIDownloadRequest.cs
++++ b/osu.Game/Online/API/APIDownloadRequest.cs
+@@ -31,6 +31,7 @@ protected override WebRequest CreateWebRequest()
+ 
+             var request = new FileWebRequest(filename, Uri);
+             request.DownloadProgress += request_Progress;
++            request.AllowInsecureRequests = true;
+             return request;
+         }
+ 
+
+```
+
+to allow downloading the replay over HTTP.
+
+After this, it should be possible to download replays set via the lazer client and recorded by `osu-server-spectator`, both via `osu-web` and the lazer client.
+
+# Running
 
 - start `osu-web`
 
