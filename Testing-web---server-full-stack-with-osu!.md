@@ -167,7 +167,9 @@ In `osu-server-spectator`, apply the following diff:
 
 ```diff
 diff --git a/osu.Server.Spectator/Extensions/ServiceCollectionExtensions.cs b/osu.Server.Spectator/Extensions/ServiceCollectionExtensions.cs index 1100f64..403f1f6 100644
---- a/osu.Server.Spectator/Extensions/ServiceCollectionExtensions.cs +++ b/osu.Server.Spectator/Extensions/ServiceCollectionExtensions.cs @@ -22,7 +22,7 @@ namespace osu.Server.Spectator.Extensions
+--- a/osu.Server.Spectator/Extensions/ServiceCollectionExtensions.cs
++++ b/osu.Server.Spectator/Extensions/ServiceCollectionExtensions.cs
+@@ -22,7 +22,7 @@ namespace osu.Server.Spectator.Extensions
                                      .AddSingleton<EntityStore<ServerMultiplayerRoom>>()
                                      .AddSingleton<GracefulShutdownManager>()
                                      .AddSingleton<MetadataBroadcaster>()
