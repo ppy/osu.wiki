@@ -23,5 +23,6 @@ Portions which differ on lazer are highlighted in bold.
 
 Summarising the current differences in slider behaviour which are not unanimously accepted, in order of importance:
 
-- Tail doesn't give combo on lazer. This leads to max combo discrepancies on all beatmaps. (In addition, tail gives a combo [even on a miss with classic mod applied](https://github.com/ppy/osu/issues/11769))
-- Combo bonus is added to ticks/repeats where it wasn't on stable. This can lead to score discrepancies based on hit ordering.
+- **Tail doesn't give combo on lazer.** This leads to max combo discrepancies on all beatmaps. (In addition, tail gives a combo [even on a miss with classic mod applied](https://github.com/ppy/osu/issues/11769))
+- **Combo bonus is added to ticks/repeats where it wasn't on stable.** This can lead to score discrepancies based on hit ordering.
+- **Ticks give less score on stable when compared to lazer.** Not sure how much this matters.
