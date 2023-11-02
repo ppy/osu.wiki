@@ -19,7 +19,7 @@ Portions which differ on lazer are highlighted in bold.
     <tr>
         <td><b>Scoring</b></td>
         <td>hit=30<br/> miss=0</td>
-        <td><span style="color:#FF0000">hit=300(Great)/100(Good)/50(Meh) + combo_bonus</span><br/> miss=0</td>
+        <td><strong>hit=300(Great)/100(Good)/50(Meh) + combo_bonus</strong><br/> miss=0</td>
     </tr>
     <tr>
         <td><b>Combo</b></td>
@@ -35,7 +35,7 @@ Portions which differ on lazer are highlighted in bold.
     <tr>
         <td><b>Scoring</b></td>
         <td>hit=10<br/> miss=0</td>
-        <td><span style="color:#FF0000">hit=30(LargeTick) + combo_bonus</span><br/> miss=0</td>
+        <td><strong>hit=30(LargeTick) + combo_bonus</strong><br/> miss=0</td>
     </tr>
     <tr>
         <td><b>Combo</b></td>
@@ -51,7 +51,7 @@ Portions which differ on lazer are highlighted in bold.
     <tr>
         <td><b>Scoring</b></td>
         <td>hit=30<br/> miss=0</td>
-        <td>hit=30(LargeTick) <span style="color:#FF0000">+ combo_bonus</span><br/> miss=0</td>
+        <td>hit=30(LargeTick) <strong>+ combo_bonus</strong><br/> miss=0</td>
     </tr>
     <tr>
         <td><b>Combo</b></td>
@@ -63,17 +63,17 @@ Portions which differ on lazer are highlighted in bold.
     <tr>
         <td><b>Judgement</b></td>
         <td>Occurs exactly `min(36, slider_duration / 2)`ms before end of slider</td>
-        <td><span style="color:#FF0000">Occurs at any point in the <a href="https://github.com/ppy/osu/pull/24966">last 36ms of the slider</a></span></td>
+        <td><strong>Occurs at any point in the <a href="https://github.com/ppy/osu/pull/24966">last 36ms of the slider</a></strong></td>
     </tr>
     <tr>
         <td><b>Scoring</b></td>
         <td>hit=300/100/50 depending on tick count<br/> miss=0</td>
-        <td>hit=<span style="color:#FF0000">10(SmallTick) + combo_bonus</span><br/> miss=0</td>
+        <td>hit=<strong>10(SmallTick) + combo_bonus</strong><br/> miss=0</td>
     </tr>
     <tr>
         <td><b>Combo</b></td>
         <td>hit=+1<br/> miss=reset</td>
-        <td><span style="color:#FF0000">hit=0</span><br/> miss=0</td>
+        <td><strong>hit=0</strong><br/> miss=0</td>
     </tr>
 </table>
 
