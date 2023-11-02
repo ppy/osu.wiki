@@ -13,7 +13,7 @@ Portions which differ on lazer are highlighted in bold.
     </tr>
     <tr>
         <td><b>Judgement</b></td>
-        <td>Hit window is equal to a `hit50`</td>
+        <td>Hit window is equal to a <code>hit50</code></td>
         <td>Act as a normal hit circle with full judgement range</td>
     </tr>
     <tr>
@@ -62,7 +62,7 @@ Portions which differ on lazer are highlighted in bold.
     </tr>
     <tr>
         <td><b>Judgement</b></td>
-        <td>Occurs exactly `min(36, slider_duration / 2)`ms before end of slider</td>
+        <td>Occurs exactly <code>min(36, slider_duration / 2)</code>ms before end of slider</td>
         <td><strong>Occurs at any point in the <a href="https://github.com/ppy/osu/pull/24966">last 36ms of the slider</a></strong></td>
     </tr>
     <tr>
