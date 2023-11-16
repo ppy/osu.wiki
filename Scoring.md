@@ -29,7 +29,7 @@ The `HitResult` class determines which portion(s) of the total score a judgement
 
 | Type          | Score   | Accuracy portion? | Combo portion?¹ | Bonus portion? | Examples                                            | MinResult²    |
 | ------------- | :-----: | :---------------: | :-------------: | :------------: | --------------------------------------------------- | ------------- |
-| IgnoreMiss³   | 0       | ❌                 | ❌              | ❌             | Slider, SpinnerBonus, StrongHit, SwellTick, Banana  | -             |
+| IgnoreMiss³   | 0       | ❌                 | ❌              | ❌             | Slider, SliderTail, SpinnerBonus, StrongHit, SwellTick, Banana  | -             |
 | IgnoreHit³    | 0       | ❌                 | ❌              | ❌             | Slider, SwellTick                                   | IgnoreMiss    |
 | Miss          | 0       | ✅                 | ✅              | ❌             | HitCircle, Hit, Fruit, Note, TailNote               | -             |
 | Meh           | 50      | ✅                 | ✅              | ❌              | HitCircle, Hit, Note, TailNote                     | Miss          |
