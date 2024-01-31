@@ -44,7 +44,7 @@ The `HitResult` class determines which portion(s) of the total score a judgement
 | IgnoreMiss³         |   0   |         ❌         |        ❌        |       ❌        | Slider, SliderTail, SpinnerBonus, StrongHit, SwellTick, Banana | -             |
 | IgnoreHit³          |   0   |         ❌         |        ❌        |       ❌        | Slider, SwellTick                                              | IgnoreMiss    |
 | ComboBreak          |   0   |         ❌         |        ✅        |       ❌        | HoldNoteBody                                                   | -             |
-| SliderTailHit       |  150  |         ✅         |        ✅        |       ❌        | SliderTail                                                     | LargeTickMiss |
+| SliderTailHit       |  150  |         ✅         |        ✅        |       ❌        | SliderTail                                                     | IgnoreMiss |
 | LegacyComboIncrease |   0   |         ❌         |        ✅        |       ❌        | Not usable (legacy only)                                       | -             |
 
 ¹ Contribution to the combo portion also implies the combo is increased for a hit, or reset on a miss.  
