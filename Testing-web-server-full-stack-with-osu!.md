@@ -22,29 +22,31 @@ Make sure you have [setup a client key](https://github.com/ppy/osu-web/blob/mast
 
 ```diff
 diff --git a/osu.Game/Online/DevelopmentEndpointConfiguration.cs b/osu.Game/Online/DevelopmentEndpointConfiguration.cs
-index 3171d15fc2..32f34c402f 100644
+index 5f3c353f4d..284aba6e98 100644
 --- a/osu.Game/Online/DevelopmentEndpointConfiguration.cs
 +++ b/osu.Game/Online/DevelopmentEndpointConfiguration.cs
-@@ -9,12 +9,12 @@ public class DevelopmentEndpointConfiguration : EndpointConfiguration
+@@ -7,12 +7,14 @@ public class DevelopmentEndpointConfiguration : EndpointConfiguration
      {
          public DevelopmentEndpointConfiguration()
          {
 -            WebsiteRootUrl = APIEndpointUrl = @"https://dev.ppy.sh";
 -            APIClientSecret = @"3LP2mhUrV89xxzD1YKNndXHEhWWCRLPNKioZ9ymT";
 -            APIClientID = "5";
--            SpectatorEndpointUrl = $"{APIEndpointUrl}/spectator";
--            MultiplayerEndpointUrl = $"{APIEndpointUrl}/multiplayer";
--            MetadataEndpointUrl = $"{APIEndpointUrl}/metadata";
+-            SpectatorEndpointUrl = $@"{APIEndpointUrl}/signalr/spectator";
+-            MultiplayerEndpointUrl = $@"{APIEndpointUrl}/signalr/multiplayer";
+-            MetadataEndpointUrl = $@"{APIEndpointUrl}/signalr/metadata";
 +            WebsiteRootUrl = APIEndpointUrl = @"http://localhost:8080";
++            const string spectator_server_root_url = @"http://localhost:80";
++
 +            APIClientSecret = @"<generated client secret>";
 +            APIClientID = "<generated client ID number>";
-+            string spectatorServerRootUrl = @"http://localhost:80";
-+            SpectatorEndpointUrl = $"{spectatorServerRootUrl}/spectator";
-+            MultiplayerEndpointUrl = $"{spectatorServerRootUrl}/multiplayer";
-+            MetadataEndpointUrl = $"{spectatorServerRootUrl}/metadata";
++            SpectatorEndpointUrl = $"{spectator_server_root_url}/spectator";
++            MultiplayerEndpointUrl = $"{spectator_server_root_url}/multiplayer";
++            MetadataEndpointUrl = $"{spectator_server_root_url}/metadata";
          }
      }
  }
+
 ```
 
 In `osu-server-spectator`, update the client ID in `ConfigureJwtBearerOptions`:
