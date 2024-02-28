@@ -131,8 +131,8 @@ index f650e5c93b..56949dfeac 100644
 --- a/osu.Game/Online/API/RegistrationRequest.cs
 +++ b/osu.Game/Online/API/RegistrationRequest.cs
 @@ -11,6 +11,11 @@ public class RegistrationRequest : OsuWebRequest
-         internal string Email;
-         internal string Password;
+         internal string Email = string.Empty;
+         internal string Password = string.Empty;
 
 +        public RegistrationRequest()
 +        {
@@ -142,6 +142,7 @@ index f650e5c93b..56949dfeac 100644
          protected override void PrePerform()
          {
              AddParameter("user[username]", Username);
+
 ```
 
 At this point, `osu` will connect to and consume `osu-web` API endpoints, as well connect to the `osu-server-spectator` instance. However, more specialised flows such as score submissions will not work yet.
