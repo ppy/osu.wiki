@@ -53,7 +53,7 @@ In `osu-server-spectator`, update the client ID in `ConfigureJwtBearerOptions`:
 
 ```diff
 diff --git a/osu.Server.Spectator/Authentication/ConfigureJwtBearerOptions.cs b/osu.Server.Spectator/Authentication/ConfigureJwtBearerOptions.cs
-index fa8ec12..85cf6c2 100644
+index 6dcdc5c..f3f6b3f 100644
 --- a/osu.Server.Spectator/Authentication/ConfigureJwtBearerOptions.cs
 +++ b/osu.Server.Spectator/Authentication/ConfigureJwtBearerOptions.cs
 @@ -30,7 +30,7 @@ namespace osu.Server.Spectator.Authentication
@@ -61,10 +61,11 @@ index fa8ec12..85cf6c2 100644
              {
                  IssuerSigningKey = new RsaSecurityKey(rsa),
 -                ValidAudience = "5", // should match the client ID assigned to osu! in the osu-web target deploy.
-+                ValidAudience = "<generated client ID number>",
++                ValidAudience = "<generated client ID number>", // should match the client ID assigned to osu! in the osu-web target deploy.
                  // TODO: figure out why this isn't included in the token.
                  ValidateIssuer = false,
                  ValidIssuer = "https://osu.ppy.sh/"
+
 ```
 
 Copy the set up osu!web oauth public key across to the spectator project:
