@@ -102,3 +102,7 @@ We won't be adding audio, skin support, or anything like that. We may add more f
 ### I have another issue or question
 
 Feel free to reach out by making a [discussion](https://github.com/ppy/osu/discussions) or sending an [email](pe@ppy.sh)!
+
+## External links
+
+[osu! performance troubleshooting · wiki | osu!](https://osu.ppy.sh/wiki/en/Performance_troubleshooting) (written according to stable, but most things still apply)
