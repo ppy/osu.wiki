@@ -1,6 +1,7 @@
 [Nullable reference types](https://learn.microsoft.com/en-us/dotnet/csharp/nullable-references/) (NRT) are enabled by default for this project. Some files, originally authored prior to enabling NRT, are marked `#nullable disable` to disable null checking.
 
-NRT should be enabled for new files.
+> [!IMPORTANT]  
+> NRT should be enabled for new files.
 
 The usage of the [null-forgiving operator](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/operators/null-forgiving) is generally discouraged except for test code and special cases described below. If eliding the nullability at runtime is unavoidable, use `Debug.Assert()` instead, or the `.AsNonNull()` extension method provided by framework.
 
