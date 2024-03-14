@@ -22,7 +22,7 @@ Also, to put a bigger point on this: do *not* make manual changes to the structu
 
 ### I want to access files like stable! Isn't this just making it harder to do things?
 
-We will be introducing management interfaces in the game that will actually make things easier in the long run. These should come online in 2021.
+We plan on introducing management interfaces in the game that will actually make things easier in the long run.
 
 ### Is this some sort of copy protection?
 
