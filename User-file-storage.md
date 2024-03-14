@@ -16,7 +16,8 @@ This allows for saving storage space by preventing duplicates of the same file f
 
 For now the procedure to modify skins or beatmaps is to export the item, update it, and then reimport it again with your desired changes.
 
-Also, to put a bigger point on this: do *not* make manual changes to the structure unless you very well know what you're doing.
+> [!CAUTION]
+> Do *not* make manual changes to the structure unless you very well know what you're doing.
 
 ## FAQ
 
