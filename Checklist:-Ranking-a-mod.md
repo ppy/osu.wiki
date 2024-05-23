@@ -1,0 +1,11 @@
+- [ ] Does the mod require new difficulty attributes?
+   - If yes, then we
+       - need to add new cached rows for a new set of mod combinations to the database, or
+       - need to make realtime difficulty calculation work somehow.
+- [ ] Does the mod have settings which influence difficulty attributes?
+   - If yes, then we need to make realtime difficulty calculation work somehow.
+- [ ] Does the mod strictly not require new difficulty attributes, but it *should* reuse difficulty attributes of another mod? (compare: daycore reusing difficulty attributes of half time)
+   - If yes, a server-side change doing this must be made (compare: https://github.com/ppy/osu-queue-score-statistics/pull/177)
+- [ ] Can the mod be described as "difficulty reduction"?
+   - If `mod.Type != ModType.DifficultyReduction`, it must be changed to such, or [this server-side check](https://github.com/ppy/osu-queue-score-statistics/blob/4100014dafb31346b115244b1dbab3e0fa79c51b/osu.Server.Queues.ScoreStatisticsProcessor/Helpers/MedalHelpers.cs#L9-L28) for medals must be adjusted.
+   - Regardless of type, [this server-side check](https://github.com/ppy/osu-queue-score-statistics/blob/4100014dafb31346b115244b1dbab3e0fa79c51b/osu.Server.Queues.ScoreStatisticsProcessor/Helpers/MedalHelpers.cs#L63-L74) for challenge packs must be adjusted.
