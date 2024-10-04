@@ -67,7 +67,7 @@ Portions which differ on lazer are highlighted in bold.
     </tr>
     <tr>
         <td><b>Scoring</b></td>
-        <td>hit=300/100/50 depending on tick count<br/> miss=0</td>
+        <td>hit=30<br/> miss=0</td>
         <td><i>Without classic mod:</i><br/>hit=<strong>150(SliderTailHit) + combo_bonus</strong><br/> miss=0<br/><i>With classic mod:</i><br/>hit=<strong>10(SmallTickHit)</strong><br/> miss=0</td>
     </tr>
     <tr>
