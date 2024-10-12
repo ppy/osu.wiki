@@ -4,12 +4,36 @@ In the osu! client, two types of localisable strings can be distinguished. Some 
 
 Due to this, the flow of propagating new translations is fairly complex, and the correct place to apply a change varies depending on where the string comes from and what language needs to be changed.
 
+## Modifying existing strings
+
 Use the following table to determine the correct place to apply your change.
 
 | | I want to modify an English string | I want to modify a string in another language |
 | :-: | :-: | :-: |
 | **The string is only used in the client** | Edit the string in [`ppy/osu/osu.Game/Localisation`](https://github.com/ppy/osu/tree/master/osu.Game/Localisation) | Edit the string in [the Crowdin `osu-web` project](https://crowdin.com/project/osu-web) |
 | **The string is shared with osu-web** | Edit the string in [`ppy/osu-web/resources/lang/en`](https://github.com/ppy/osu-web/tree/master/resources/lang/en) | Edit the string in [the Crowdin `osu-web` project](https://crowdin.com/project/osu-web) |
+
+## Localising new strings
+
+Some `string`s exclusive to the client may still be unlocalisable since the implementation of `LocalisableString` and its variants (e.g. `LocalisableDescription` for enums). They may also be left unlocalisable on recently added features because there is no strict enforcement using `LocalisableString` yet.
+
+There are some limitations to osu!framework that make it impossible to make some strings localisable at the moment:
+- pluralisable strings (mostly from web) (https://github.com/ppy/osu-framework/pull/4918)
+- different formatted (drawable) strings (https://github.com/ppy/osu-framework/pull/5632)
+
+For most cases, making a hardcoded string localisable is simple by using the [localisation analyser](https://github.com/ppy/osu-localisation-analyser) that is integrated into the codebase:
+1. Have the [prerequisites](https://github.com/ppy/osu?tab=readme-ov-file#prerequisites) for developing osu!.
+2. Do a repo-wide search for the hardcoded string. There will be a dotted underline on the hardcoded string and a light bulb.
+3. Click the light bulb (or <kbd>Ctrl</kbd> + <kbd>.</kbd>).
+4. Pick an option to put the new localisable string in a new class or common where applicable.
+   - Check for existing `Strings` classes that may fit and move accordingly.
+   - Also check for strings that are duplicated and may be classified as common now (i.e. have multiple usages).
+
+The following gif shows the process in VSCode:
+
+![Localising a string in VSCode](https://github.com/user-attachments/assets/435fec90-62dc-46ff-ba8f-c498303691fb)
+
+Test the change by running the code and setting the language to `Debug (show raw keys)` at the bottom and seeing the localisable string in key-value in brackets. If it's not, the drawable may currently be using `string` and not `LocalisableString`, and fallbacking to the English `string`. Using `ToString()` will also fallback to the English `string` and not work for other languages.
 
 ## Technical details of the process
 
