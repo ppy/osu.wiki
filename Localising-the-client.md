@@ -28,6 +28,7 @@ For most cases, making a hardcoded string localisable is simple by using the [lo
 4. Pick an option to put the new localisable string in a new class or common where applicable.
    - Check for existing `Strings` classes that may fit and move accordingly.
    - Also check for strings that are duplicated and may be classified as common now (i.e. have multiple usages).
+   - Localising a sentence may generate an unsuitable property name and key and will need to be renamed.
 
 The following gif shows the process in VSCode:
 
