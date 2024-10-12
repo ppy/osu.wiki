@@ -13,7 +13,7 @@ Use the following table to determine the correct place to apply your change.
 | **The string is only used in the client** | Edit the string in [`ppy/osu/osu.Game/Localisation`](https://github.com/ppy/osu/tree/master/osu.Game/Localisation) | Edit the string in [the Crowdin `osu-web` project](https://crowdin.com/project/osu-web) |
 | **The string is shared with osu-web** | Edit the string in [`ppy/osu-web/resources/lang/en`](https://github.com/ppy/osu-web/tree/master/resources/lang/en) | Edit the string in [the Crowdin `osu-web` project](https://crowdin.com/project/osu-web) |
 
-## Localising new strings
+## Localising hardcoded strings
 
 Some `string`s exclusive to the client may still be unlocalisable since the implementation of `LocalisableString` and its variants (e.g. `LocalisableDescription` for enums). They may also be left unlocalisable on recently added features because there is no strict enforcement using `LocalisableString` yet.
 
