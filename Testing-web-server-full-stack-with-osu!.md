@@ -233,7 +233,7 @@ After this, it should be possible to download replays set via the lazer client a
 
 ```sh
 $ cd osu-web
-$ ./docker-composer up
+$ docker-composer up
 ```
 
 - start `osu-server-spectator` **in release configuration** (release config is required to connect to the `osu-web` instance)
