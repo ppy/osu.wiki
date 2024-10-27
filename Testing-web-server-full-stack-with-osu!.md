@@ -3,7 +3,6 @@ This is a guide to help ease the setup of a full development environment with
 - osu!
 - `osu-web`
 - `osu-server-spectator`
-- `osu-queue-score-statistics` (optional, for user statistics / PP processing)
 
 This will allow testing all operations including multiplayer, spectating, account creation etc.
 
