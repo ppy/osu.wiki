@@ -12,7 +12,7 @@ This will allow testing all operations including multiplayer, spectating, accoun
 - `osu-web` setup using docker (https://github.com/ppy/osu-web/blob/master/SETUP.md#2-using-docker)
   - using an old `osu-web` clone may result in running under dirty/outdated files (such as a dirty `.env`), it is recommended to use a fresh clone if you're not experienced with web setups.
 - `osu-server-spectator` in a compiling state (https://github.com/ppy/osu-server-spectator)
-- All three/four projects should be in the same parent directory (as `osu` / `osu-web` / `osu-server-spectator`)
+- All three projects should be in the same parent directory (as `osu` / `osu-web` / `osu-server-spectator`)
 
 # Initial setup
 
