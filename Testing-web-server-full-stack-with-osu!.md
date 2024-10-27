@@ -74,6 +74,8 @@ Copy the set up osu!web oauth public key across to the spectator project:
 $ cp osu-web/storage/oauth-public.key osu-server-spectator/osu.Server.Spectator/oauth-public.key
 ```
 
+Now you can run `osu-server-spectator` in release configuration (debug/development should be avoided as it assigns random user IDs to any connected client, rather than their actual user IDs).
+
 By default, `osu-server-spectator` will bind to local port 80. This may fail on desktop PCs (with a `System.Net.Sockets.SocketException: Permission denied` error), in which case you should change the port to a different one:
 
 ```diff
