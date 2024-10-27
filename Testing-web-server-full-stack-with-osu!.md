@@ -3,6 +3,7 @@ This is a guide to help ease the setup of a full development environment with
 - osu!
 - `osu-web`
 - `osu-server-spectator`
+- `osu-queue-score-statistics` (optional, for user statistics / PP processing)
 
 This will allow testing all operations including multiplayer, spectating, account creation etc.
 
@@ -13,6 +14,7 @@ This will allow testing all operations including multiplayer, spectating, accoun
   - using an old `osu-web` clone may result in running under dirty/outdated files (such as a dirty `.env`), it is recommended to use a fresh clone if you're not experienced with web setups.
 - `osu-server-spectator` in a compiling state (https://github.com/ppy/osu-server-spectator)
 - All three projects should be in the same parent directory (as `osu` / `osu-web` / `osu-server-spectator`)
+- If wanted, `osu-queue-score-statistics` in a compiling state (https://github.com/ppy/osu-queue-score-statistics)
 
 # Initial setup
 
@@ -158,6 +160,8 @@ CLIENT_CHECK_VERSION=false
 ```
 
 This skips the client compatibility check on the `osu-web` side that would normally happen in production to ensure that the build the score was set on is a known build.
+
+Also, in order for the submitted score to be processed and applied to user statistics, you will need to have an instance of `osu-queue-score-statistics` running in the stack.
 
 ## Replays
 
