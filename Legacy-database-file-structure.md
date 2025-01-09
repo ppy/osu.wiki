@@ -31,7 +31,8 @@ Some data types specific to osu!.db are defined below.
 
 | Name | Number of bytes | Description |
 | :-- | :-- | :-- |
-| Int-Double pair | 14 | The first byte is 0x08, followed by an Int, then 0x0d, followed by a Double. These extraneous bytes are presumably flags to signify different data types in these slots, though in practice no other such flags have been seen. Currently the purpose of this data type is unknown. |
+| Int-Float pair | 10 | The first byte is 0x08, followed by an Int, then 0x0c, followed by a Float. |
+| Int-Double pair | 14 | The first byte is 0x08, followed by an Int, then 0x0d, followed by a Double. |
 | Timing point | 17 | Consists of a Double, signifying the BPM, another Double, signifying the offset into the song, in milliseconds, and a Boolean; if false, then this timing point is inherited. See [.osu (file format)](https://osu.ppy.sh/wiki/osu!_File_Formats/Osu_(file_format)) for more information regarding timing points. |
 | DateTime | 8 | A 64-bit number of ticks representing a date and time. Ticks are the amount of 100-nanosecond intervals since midnight, January 1, 0001 UTC. See [.NET framework documentation on ticks](https://docs.microsoft.com/en-us/dotnet/api/system.datetime.ticks?view=netframework-4.7.2) for more information. |
 
@@ -72,10 +73,10 @@ Some data types specific to osu!.db are defined below.
 | Byte/Single | HP drain. Byte if the version is less than 20140609, Single otherwise. |
 | Byte/Single | Overall difficulty. Byte if the version is less than 20140609, Single otherwise. |
 | Double | Slider velocity |
-| Int-Double pair* | An Int indicating the number of following Int-Double pairs, then the aforementioned pairs. Star Rating info for osu! standard, in each pair, the Int is the mod combination, and the Double is the Star Rating. Only present if version is greater than or equal to 20140609. |
-| Int-Double pair* | An Int indicating the number of following Int-Double pairs, then the aforementioned pairs. Star Rating info for Taiko, in each pair, the Int is the mod combination, and the Double is the Star Rating. Only present if version is greater than or equal to 20140609. |
-| Int-Double pair* | An Int indicating the number of following Int-Double pairs, then the aforementioned pairs. Star Rating info for CTB, in each pair, the Int is the mod combination, and the Double is the Star Rating. Only present if version is greater than or equal to 20140609. |
-| Int-Double pair* | An Int indicating the number of following Int-Double pairs, then the aforementioned pairs. Star Rating info for osu!mania, in each pair, the Int is the mod combination, and the Double is the Star Rating. Only present if version is greater than or equal to 20140609. |
+| Int-Float pair* | An Int indicating the number of following Int-Float pairs, then the aforementioned pairs. Star Rating info for osu! standard, in each pair, the Int is the mod combination, and the Float is the Star Rating. Only present if version is greater than or equal to 20140609. Until database version 20250107, this was a collection of Int-Double pairs. |
+| Int-Float pair* | An Int indicating the number of following Int-Float pairs, then the aforementioned pairs. Star Rating info for Taiko, in each pair, the Int is the mod combination, and the Float is the Star Rating. Only present if version is greater than or equal to 20140609. Until database version 20250107, this was a collection of Int-Double pairs. |
+| Int-Float pair* | An Int indicating the number of following Int-Float pairs, then the aforementioned pairs. Star Rating info for CTB, in each pair, the Int is the mod combination, and the Float is the Star Rating. Only present if version is greater than or equal to 20140609. Until database version 20250107, this was a collection of Int-Double pairs. |
+| Int-Float pair* | An Int indicating the number of following Int-Float pairs, then the aforementioned pairs. Star Rating info for osu!mania, in each pair, the Int is the mod combination, and the Float is the Star Rating. Only present if version is greater than or equal to 20140609. Until database version 20250107, this was a collection of Int-Double pairs. |
 | Int | Drain time, in seconds |
 | Int | Total time, in milliseconds |
 | Int | Time when the audio preview when hovering over a beatmap in beatmap select starts, in milliseconds. |
