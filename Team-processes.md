@@ -25,7 +25,7 @@ Any developers can help with this process via the following means:
 
 ### Add a user-facing description of the change
 
-In the opening post of a pull request, add a section to the top of the description separated by a `---` line separator which should be shown to the user (example [here](https://github.com/ppy/osu/pull/31508)).
+In the opening post of a pull request, add a section **to the top** of the description separated by a `---` line separator which should be shown to the user (example [here](https://github.com/ppy/osu/pull/31508)).
 
 - This section can include images or video.
 - Leave all original content below the line separator, unless it was copied above.
