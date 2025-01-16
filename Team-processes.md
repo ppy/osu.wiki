@@ -2,9 +2,20 @@
 
 Using the github review request system can help other developers understand when a pull request is already getting review attention, and avoid doubling-up of work. In order to ensure everyone knows what it means when a review is requested, we follow some rules:
 
-- Self review means that you are either actively reviewing a pull request, or *strongly request* that you are able to review before merge.
-- Requesting a review of another user specifically is desirable if you believe they will be able to handle the review more efficiently than others.
-- If a review was requested of you but you don't think it was correct, remove yourself (and optionally add a team request instead)
+When requesting a review from others:
+- If you have made a change which requires expedited review but it doesn't matter who is reviewing it, request review from `ppy/team-client`.
+- If you believe a specific person they will be able to handle the review more efficiently than others, ie. if they are the "code owner" or majority contributor of a specific area of the codebase.
+
+When requesting a review of yourself:
+
+- Do so when you actively start reviewing a pull request. Remove the assignment if you abort the review.
+- Even if not immediately reviewing, it is fine to do so when you *strongly request* that you are able to review before merge. 
+
+When receiving a review request from others:
+
+- If a review was requested of you but you don't think it was correct, remove yourself
+  - *Optionally* request review from `ppy/team-client` if it needs someone's attention
+  - *Optionally* comment explaining why you aren't going provide a review
 
 ## Preparing pull requests for changelog
 
