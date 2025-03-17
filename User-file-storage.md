@@ -25,6 +25,9 @@ For now the procedure to modify skins or beatmaps is to export the item, update 
 
 We plan on introducing management interfaces in the game that will actually make things easier in the long run.
 
+- This has already been done for beatmaps – try using the "Edit externally.." option from the "File" menu in the beatmap editor
+- A similar flow is coming soon for skins, alongside better in-game editor tools
+
 ### Is this some sort of copy protection?
 
 No. As explained above, the move to a databased system will fix teething issues that osu-stable has (which were caused by users, apps and virus scanners having free reign over the file structure).
