@@ -3,7 +3,7 @@ This section documents various proprietary file formats used by the legacy clien
 These files are found in the `osu-stable` installation directory:
 
 - Windows: `%localappdata%\osu!`
-- Mac OSX: `/Applications/osu!.app/Contents/Resources/drive_c/Program Files/osu!/`
+- macOS: `/Applications/osu!.app/Contents/Resources/drive_c/Program Files/osu!/`
 
 ## Data Types
 
