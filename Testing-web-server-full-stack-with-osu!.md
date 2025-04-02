@@ -22,27 +22,29 @@ Make sure you have [setup a client key](https://github.com/ppy/osu-web/blob/mast
 
 ```diff
 diff --git a/osu.Game/Online/DevelopmentEndpointConfiguration.cs b/osu.Game/Online/DevelopmentEndpointConfiguration.cs
-index 5f3c353f4d..284aba6e98 100644
+index e36e36ee9f..a5b867b19d 100644
 --- a/osu.Game/Online/DevelopmentEndpointConfiguration.cs
 +++ b/osu.Game/Online/DevelopmentEndpointConfiguration.cs
-@@ -7,12 +7,14 @@ public class DevelopmentEndpointConfiguration : EndpointConfiguration
+@@ -7,13 +7,15 @@ public class DevelopmentEndpointConfiguration : EndpointConfiguration
      {
          public DevelopmentEndpointConfiguration()
          {
--            WebsiteRootUrl = APIEndpointUrl = @"https://dev.ppy.sh";
+-            WebsiteUrl = APIUrl = @"https://dev.ppy.sh";
 -            APIClientSecret = @"3LP2mhUrV89xxzD1YKNndXHEhWWCRLPNKioZ9ymT";
 -            APIClientID = "5";
--            SpectatorEndpointUrl = $@"{APIEndpointUrl}/signalr/spectator";
--            MultiplayerEndpointUrl = $@"{APIEndpointUrl}/signalr/multiplayer";
--            MetadataEndpointUrl = $@"{APIEndpointUrl}/signalr/metadata";
-+            WebsiteRootUrl = APIEndpointUrl = @"http://localhost:8080";
-+            const string spectator_server_root_url = @"http://localhost:80";
-+
+-            SpectatorUrl = $@"{APIUrl}/signalr/spectator";
+-            MultiplayerUrl = $@"{APIUrl}/signalr/multiplayer";
+-            MetadataUrl = $@"{APIUrl}/signalr/metadata";
+-            BeatmapSubmissionServiceUrl = $@"{APIUrl}/beatmap-submission";
++            WebsiteUrl = APIUrl = @"http://localhost:8080";
 +            APIClientSecret = @"<generated client secret>";
 +            APIClientID = "<generated client ID number>";
-+            SpectatorEndpointUrl = $"{spectator_server_root_url}/spectator";
-+            MultiplayerEndpointUrl = $"{spectator_server_root_url}/multiplayer";
-+            MetadataEndpointUrl = $"{spectator_server_root_url}/metadata";
++
++            const string spectator_server_root_url = @"http://localhost:80";
++            SpectatorUrl = $@"{spectator_server_root_url}/signalr/spectator";
++            MultiplayerUrl = $@"{spectator_server_root_url}/signalr/multiplayer";
++            MetadataUrl = $@"{spectator_server_root_url}/signalr/metadata";
++            BeatmapSubmissionServiceUrl = $@"http://localhost:5089/beatmap-submission";
          }
      }
  }
