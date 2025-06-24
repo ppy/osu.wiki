@@ -1,5 +1,13 @@
 For this project we are in a relatively unique situation where we have a live product but we are also aiming to "ship" feature-complete at a future date to allow migration away from `osu-stable` (the old osu! client). For this reason, for the time being we have a primary focus on completing remaining tasks required to "go live".
 
+## Assigning Issues
+
+Using the "assign" feature on github should be limited to tasks you are *actively working on* imminently. Reducing the number of issues assigned to people lets us track what people are actively working on, and make sure we don't get stuck with backlogs of tasks that are "assigned and blocked" on certain people.
+
+- If you start on an issue and realise the scope is too large, unassign it when you stop working on it.
+- If you have tasks you want to get to in the future but not today, track it locally (in your own task manager or otherwise) rather than using github assignee.
+- As an exception: if there's an issue which **can only be solved by you** then it's fine to keep it assigned for longer periods.
+
 ## Labels
 
 Labels track rough areas of concern or types of issues. Labels are defined as `<category>:<identifier>`. At most, one `identifier` should be chosen per `category` per issue.
