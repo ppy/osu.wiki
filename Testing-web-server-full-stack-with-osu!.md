@@ -98,7 +98,7 @@ index d21cdd2..50bcb80 100644
 
 If the above change is made, `spectatorServerRootUrl` in `DevelopmentEndpointConfiguration` in the client must also be updated to match.
 
-To make osu! work without https, you will need to adjust a few files for the time being:
+To make osu! work without https, either specify the `OSU_INSECURE_REQUESTS=1` envvar, or apply the following patch:
 
 ```diff
 diff --git a/osu.Game/Online/API/OsuJsonWebRequest.cs b/osu.Game/Online/API/OsuJsonWebRequest.cs
