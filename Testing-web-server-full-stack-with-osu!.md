@@ -98,7 +98,56 @@ index d21cdd2..50bcb80 100644
 
 If the above change is made, `spectatorServerRootUrl` in `DevelopmentEndpointConfiguration` in the client must also be updated to match.
 
-To make osu! work without https, run the game with the environment variable `OSU_INSECURE_REQUESTS=1` set.
+To make osu! work without https, you will need to adjust a few files for the time being:
+
+```diff
+diff --git a/osu.Game/Online/API/OsuJsonWebRequest.cs b/osu.Game/Online/API/OsuJsonWebRequest.cs
+index 4a45a8b261..9bb8dd9628 100644
+--- a/osu.Game/Online/API/OsuJsonWebRequest.cs
++++ b/osu.Game/Online/API/OsuJsonWebRequest.cs
+@@ -10,10 +10,12 @@ public class OsuJsonWebRequest<T> : JsonWebRequest<T>
+         public OsuJsonWebRequest(string uri)
+             : base(uri)
+         {
++            AllowInsecureRequests = true;
+         }
+
+         public OsuJsonWebRequest()
+         {
++            AllowInsecureRequests = true;
+         }
+
+         protected override string UserAgent => "osu!";
+diff --git a/osu.Game/Online/API/OsuWebRequest.cs b/osu.Game/Online/API/OsuWebRequest.cs
+index 1d27899473..f062c534ae 100644
+--- a/osu.Game/Online/API/OsuWebRequest.cs
++++ b/osu.Game/Online/API/OsuWebRequest.cs
+@@ -10,6 +10,7 @@ public class OsuWebRequest : WebRequest
+         public OsuWebRequest(string uri)
+             : base(uri)
+         {
++            AllowInsecureRequests = true;
+         }
+
+         public OsuWebRequest()
+diff --git a/osu.Game/Online/API/RegistrationRequest.cs b/osu.Game/Online/API/RegistrationRequest.cs
+index f650e5c93b..56949dfeac 100644
+--- a/osu.Game/Online/API/RegistrationRequest.cs
++++ b/osu.Game/Online/API/RegistrationRequest.cs
+@@ -11,6 +11,11 @@ public class RegistrationRequest : OsuWebRequest
+         internal string Email = string.Empty;
+         internal string Password = string.Empty;
+
++        public RegistrationRequest()
++        {
++            AllowInsecureRequests = true;
++        }
++
+         protected override void PrePerform()
+         {
+             AddParameter("user[username]", Username);
+
+```
 
 At this point, `osu` will connect to and consume `osu-web` API endpoints, as well connect to the `osu-server-spectator` instance. However, more specialised flows such as score submissions will not work yet.
 
