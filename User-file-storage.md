@@ -25,8 +25,8 @@ For now the procedure to modify skins or beatmaps is to export the item, update 
 
 We plan on introducing management interfaces in the game that will actually make things easier in the long run.
 
-- This has already been done for beatmaps – try using the "Edit externally.." option from the "File" menu in the beatmap editor
-- A similar flow is coming soon for skins, alongside better in-game editor tools
+- This has already been done for beatmaps and skins – try using the "Edit externally" option from the "File" menu in the editor
+- The flow above will stay, alongside better in-game editor tools
 
 ### Is this some sort of copy protection?
 
