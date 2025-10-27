@@ -1,4 +1,4 @@
-A lot of the teething issues we ran into with osu-stable revolved around the user data folders being directly accessible to users as standard files. To avoid this, we are employing a more stringent method of file storage. As such, there is no equivalent of the beatmap/skins folders in the current system. All files that are imported to lazer are stored under filenames that reflect their SHA-256 hashes, in the `~/.local/share/osu/files` (or OS equivalent) folder. Mappings to these files are held inside a client database.
+A lot of the teething issues we ran into with osu-stable revolved around the user data folders being directly accessible to users as standard files. To avoid this, we are employing a more stringent method of file storage. As such, there is no equivalent of the beatmap/skins folders in the current system. All files that are imported to lazer are stored under filenames that reflect their SHA-256 hashes, in the `~/.local/share/osu` (or OS equivalent) folder. Mappings to these files are held inside a client realm database (filename `client.realm`).
 
 For example, a file with the SHA-256 hash of
 
