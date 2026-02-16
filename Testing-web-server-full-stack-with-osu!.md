@@ -22,7 +22,7 @@ Make sure you have [setup a client key](https://github.com/ppy/osu-web/blob/mast
 
 ```diff
 diff --git a/osu.Game/Online/DevelopmentEndpointConfiguration.cs b/osu.Game/Online/DevelopmentEndpointConfiguration.cs
-index e36e36ee9f..a5b867b19d 100644
+index e36e36ee9f..6ccd1f9599 100644
 --- a/osu.Game/Online/DevelopmentEndpointConfiguration.cs
 +++ b/osu.Game/Online/DevelopmentEndpointConfiguration.cs
 @@ -7,13 +7,15 @@ public class DevelopmentEndpointConfiguration : EndpointConfiguration
@@ -40,11 +40,11 @@ index e36e36ee9f..a5b867b19d 100644
 +            APIClientSecret = @"<generated client secret>";
 +            APIClientID = "<generated client ID number>";
 +
-+            const string spectator_server_root_url = @"http://localhost:80";
-+            SpectatorUrl = $@"{spectator_server_root_url}/signalr/spectator";
-+            MultiplayerUrl = $@"{spectator_server_root_url}/signalr/multiplayer";
-+            MetadataUrl = $@"{spectator_server_root_url}/signalr/metadata";
-+            BeatmapSubmissionServiceUrl = $@"http://localhost:5089/beatmap-submission";
++            const string spectator_server_root_url = @"http://localhost:8081";
++            SpectatorUrl = $@"{spectator_server_root_url}/spectator";
++            MultiplayerUrl = $@"{spectator_server_root_url}/multiplayer";
++            MetadataUrl = $@"{spectator_server_root_url}/metadata";
++            BeatmapSubmissionServiceUrl = @"http://localhost:5089";
          }
      }
  }
@@ -81,19 +81,21 @@ Now you can run `osu-server-spectator` in release configuration (debug/developme
 By default, `osu-server-spectator` will bind to local port 80. This may fail on desktop PCs (with a `System.Net.Sockets.SocketException: Permission denied` error), in which case you should change the port to a different one:
 
 ```diff
-diff --git a/osu.Server.Spectator/Program.cs b/osu.Server.Spectator/Program.cs
-index d21cdd2..50bcb80 100644
---- a/osu.Server.Spectator/Program.cs
-+++ b/osu.Server.Spectator/Program.cs
-@@ -55,8 +55,8 @@ namespace osu.Server.Spectator
-                            webBuilder.UseStartup<Startup>();
- #endif
- 
--                           webBuilder.UseUrls(urls: new[] { "http://*:80" });
-+                           webBuilder.UseUrls(urls: new[] { "http://*:8081" });
-                        });
-         }
+diff --git a/osu.Server.Spectator/Properties/launchSettings.json b/osu.Server.Spectator/Properties/launchSettings.json
+index 133a3039b56..6c0eb974b69 100644
+--- a/osu.Server.Spectator/Properties/launchSettings.json
++++ b/osu.Server.Spectator/Properties/launchSettings.json
+@@ -15,7 +15,8 @@
+       "launchUrl": "spectator",
+       "applicationUrl": "http://localhost:5009",
+       "environmentVariables": {
+-        "ASPNETCORE_ENVIRONMENT": "Development"
++        "ASPNETCORE_ENVIRONMENT": "Development",
++        "SERVER_PORT": "8081"
+       }
      }
+   }
+
 ```
 
 If the above change is made, `spectatorServerRootUrl` in `DevelopmentEndpointConfiguration` in the client must also be updated to match.
@@ -235,7 +237,7 @@ After this, it should be possible to download replays set via the lazer client a
 
 ```sh
 $ cd osu-web
-$ docker-composer up
+$ ./bin/docker_dev.sh
 ```
 
 - start `osu-server-spectator` **in release configuration** (release config is required to connect to the `osu-web` instance)
