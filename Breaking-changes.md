@@ -10,7 +10,7 @@ To facilitate the implementation of new community-decided mod multipliers in off
 
 To adjust to this change, subclass [`ScoreMultiplierCalculator`](https://github.com/ppy/osu/blob/926f1c99c7cc8ac46672b4c0016c2fbf095c6469/osu.Game/Rulesets/Scoring/ScoreMultiplierCalculator.cs#L15) in your ruleset, move all mod multiplier specifications from `Mod.ScoreMultiplier` overrides to your subclass, and then override [`Ruleset.CreateScoreMultiplierCalculator()`](https://github.com/ppy/osu/blob/926f1c99c7cc8ac46672b4c0016c2fbf095c6469/osu.Game/Rulesets/Ruleset.cs#L216) to return an instance of your created subclass.
 
-For a reference on how to use `ScoreMultiplierCalculator`, see [the implementation of it for the osu! ruleset](https://github.com/ppy/osu/blob/926f1c99c7cc8ac46672b4c0016c2fbf095c6469/osu.Game.Rulesets.Osu/Scoring/OsuScoreMultiplierCalculator.cs#L10).
+For a reference on how to use `ScoreMultiplierCalculator`, see the XMLDoc on the class and [the implementation of it for the osu! ruleset](https://github.com/ppy/osu/blob/926f1c99c7cc8ac46672b4c0016c2fbf095c6469/osu.Game.Rulesets.Osu/Scoring/OsuScoreMultiplierCalculator.cs#L10).
 
 # [2022.901.0](https://github.com/ppy/osu/releases/tag/2022.901.0)
 
