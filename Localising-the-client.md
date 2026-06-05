@@ -17,8 +17,7 @@ Use the following table to determine the correct place to apply your change.
 
 Some `string`s exclusive to the client may still be unlocalisable since the implementation of `LocalisableString` and its variants (e.g. `LocalisableDescription` for enums). They may also be left unlocalisable on recently added features because there is no strict enforcement using `LocalisableString` yet.
 
-There are some limitations to osu!framework that make it impossible to make some strings localisable at the moment:
-- pluralisable strings (mostly from web) (https://github.com/ppy/osu-framework/pull/4918)
+There is a limitation to osu!framework that makes it impossible to localise some strings at the moment:
 - different formatted (drawable) strings (https://github.com/ppy/osu-framework/pull/5632)
 
 For most cases, making a hardcoded string localisable is simple by using the [localisation analyser](https://github.com/ppy/osu-localisation-analyser) that is integrated into the codebase:
