@@ -29,7 +29,6 @@ We also have special labels for other use cases:
 - `dependencies` Pull requests that update a dependency file
 - `epic` A feature of core importance (and also requiring considerable effort and thought).
 - `framework-fix-required` An issue that can't be resolved without changes to osu!framework.
-- `good first issue` A good place to start contributing to this project without going too deep.
 - `missing-details` Can't move forward without more details from the reporter
 - `.NET` Pull requests that update .net code
 - `pending-new-renderer` Issues that may be fixed when using the new renderers
