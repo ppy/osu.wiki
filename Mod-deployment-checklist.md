@@ -1,4 +1,4 @@
-## All mods
+# All mods
 
 - [ ] Mod icon considerations:
   - You will need a vector asset (preferably `.svg`) with the mod icon.
@@ -23,7 +23,7 @@
 - [ ] Update the game packages in `osu-queue-score-statistics`
   - If this is not done, score processing will not be aware of the new mod, and may do incorrect things due to e.g. not being aware of the correct score multiplier of the new mod.
 
-## Ranked mods
+# Ranked mods
 
 - [ ] Does the mod require new difficulty attributes?
    - If yes, then
