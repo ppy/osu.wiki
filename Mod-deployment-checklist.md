@@ -5,6 +5,10 @@
   - Position the mod icon on a 120x84 canvas (compare [figma](https://www.figma.com/design/gjt79VMELJMl0CdTOmF7ng/Master-Library?node-id=18898-7814)).
 
     The positioning of the icon inside the canvas is significant because the icons are sized and positioned *optically* and not *absolutely* - which means that the icons do *not* have uniform sizing (some are larger, some smaller), and some icons with unbalanced shapes are not positioned dead center of the canvas for better optical alignment.
+
+    See video below for example on how to do this in figma:
+
+    https://github.com/user-attachments/assets/40ce31fc-5b48-44e2-bf1a-8729b0dbefd8
   - For the game client (`osu`):
      - export the 120x84 asset to `.png`
      - run [`osu-resources/osu.Game.Resources/Textures/Icons/render.sh`](https://github.com/ppy/osu-resources/blob/master/osu.Game.Resources/Textures/Icons/render.sh) on it
